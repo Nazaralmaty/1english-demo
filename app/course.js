@@ -131,20 +131,20 @@ window.VIDEOS_RU = {
    играет в практике над видеоуроком. Шагов не добавляет: практика отмечается
    той же кнопкой. Исходники мультика — в vault, cartoon-english/<id>/. */
 window.CARTOONS = {
-  b1: { src: '/1english-platform/media/cartoon/b1.mp4', poster: '/1english-platform/media/cartoon/b1.jpg' },
-  b2: { src: '/1english-platform/media/cartoon/b2.mp4', poster: '/1english-platform/media/cartoon/b2.jpg' },
-  b3: { src: '/1english-platform/media/cartoon/b3.mp4', poster: '/1english-platform/media/cartoon/b3.jpg' },
-  b4: { src: '/1english-platform/media/cartoon/b4.mp4', poster: '/1english-platform/media/cartoon/b4.jpg' },
-  b5: { src: '/1english-platform/media/cartoon/b5.mp4', poster: '/1english-platform/media/cartoon/b5.jpg' },
-  b6: { src: '/1english-platform/media/cartoon/b6.mp4', poster: '/1english-platform/media/cartoon/b6.jpg' },
-  b7: { src: '/1english-platform/media/cartoon/b7.mp4', poster: '/1english-platform/media/cartoon/b7.jpg' },
-  b8: { src: '/1english-platform/media/cartoon/b8.mp4', poster: '/1english-platform/media/cartoon/b8.jpg' },
-  b9: { src: '/1english-platform/media/cartoon/b9.mp4', poster: '/1english-platform/media/cartoon/b9.jpg' },
-  b10: { src: '/1english-platform/media/cartoon/b10.mp4', poster: '/1english-platform/media/cartoon/b10.jpg' },
-  b11: { src: '/1english-platform/media/cartoon/b11.mp4', poster: '/1english-platform/media/cartoon/b11.jpg' },
-  b12: { src: '/1english-platform/media/cartoon/b12.mp4', poster: '/1english-platform/media/cartoon/b12.jpg' },
-  b13: { src: '/1english-platform/media/cartoon/b13.mp4', poster: '/1english-platform/media/cartoon/b13.jpg' },
-  b14: { src: '/1english-platform/media/cartoon/b14.mp4', poster: '/1english-platform/media/cartoon/b14.jpg' }
+  b1: { src: 'media/cartoon/b1.mp4', poster: 'media/cartoon/b1.jpg' },
+  b2: { src: 'media/cartoon/b2.mp4', poster: 'media/cartoon/b2.jpg' },
+  b3: { src: 'media/cartoon/b3.mp4', poster: 'media/cartoon/b3.jpg' },
+  b4: { src: 'media/cartoon/b4.mp4', poster: 'media/cartoon/b4.jpg' },
+  b5: { src: 'media/cartoon/b5.mp4', poster: 'media/cartoon/b5.jpg' },
+  b6: { src: 'media/cartoon/b6.mp4', poster: 'media/cartoon/b6.jpg' },
+  b7: { src: 'media/cartoon/b7.mp4', poster: 'media/cartoon/b7.jpg' },
+  b8: { src: 'media/cartoon/b8.mp4', poster: 'media/cartoon/b8.jpg' },
+  b9: { src: 'media/cartoon/b9.mp4', poster: 'media/cartoon/b9.jpg' },
+  b10: { src: 'media/cartoon/b10.mp4', poster: 'media/cartoon/b10.jpg' },
+  b11: { src: 'media/cartoon/b11.mp4', poster: 'media/cartoon/b11.jpg' },
+  b12: { src: 'media/cartoon/b12.mp4', poster: 'media/cartoon/b12.jpg' },
+  b13: { src: 'media/cartoon/b13.mp4', poster: 'media/cartoon/b13.jpg' },
+  b14: { src: 'media/cartoon/b14.mp4', poster: 'media/cartoon/b14.jpg' }
 };
 
 /* Ролики урока на нужном языке: { theory, practice }. Одна функция на
@@ -4069,15 +4069,16 @@ window.COURSE = {
     var pre = lv.id[0] === 'p' ? 'p' : lv.id[0];   /* beginner→b, elementary→e, pre→p, intermediate→i */
     var out = [];
     for (var n = 1; n <= window.LESSONS_PER_LEVEL; n++) {
-      var id = pre + n, c = window.CONTENT[id] || {};
+      var id = pre + n, c = window.CONTENT[id] || {}, m = (window.MORE || {})[id] || {};
       out.push({
         id: id, n: n,
         title:    c.title    || '',
         subtitle: c.subtitle || '', subtitleKk: c.subtitleKk || '',
         rule:     c.rule     || '', ruleKk:     c.ruleKk     || '',
         examples: c.examples || [],
-        words:    c.words    || [],
+        words:    (c.words || []).concat(m.words || []),   /* 8 из роликов + 7 из course_more.js */
         tasks:    c.tasks    || [],
+        more:     m.more     || [],                        /* банк «Ещё задания» */
         text:     window.TEXTS[id] || ''
       });
     }
